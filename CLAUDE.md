@@ -73,7 +73,7 @@ npx vitest run -t "replaced card goes to another"   # tests by name
 - `validateContest` checks the structure. On any failure the app shows a plain "try again" screen and logs the details with `console.error`; there is no fallback data.
 - The UI is for teachers and students, so keep user-visible text free of technical terms (file names, JSON, HTTP codes). Technical details belong in the console or the README.
 - Prompts keep their line breaks (`whitespace-pre-line`), and `QuestionCard` sets any prompt over `LONG_PROMPT_LENGTH` smaller so passages and their answers fit the card.
-- The quizzes in the `Midterm` category are converted copies of QuestRush's `public/stages/midterm-*` files, with titles and slugs renamed to describe their content. Their question `id`s (`g6-mid-*`), questions and answer keys are the same, so a question fixed in one game needs the same fix in the other.
+- The quizzes in the `Midterm` and `Final` categories are converted copies of QuestRush's `public/stages/midterm/*` and `public/stages/final/*` files, with titles and slugs renamed to describe their content. Their question `id`s (`g6-mid-*`, `g6-fin-*`), settings, questions and answer keys are the same, so a question fixed in one game needs the same fix in the other.
 - Setup capacity (`setupRules.ts`): repeats off needs `teams × questionsPerTeam` questions; repeats on needs `questionsPerTeam` (players count as teams). A quiz file only needs one question; there is deliberately no larger minimum per file, because the setup screen limits the choices to what the quiz can fill.
 
 **Tests (`tests/unit/`).** `helpers.ts` provides:
