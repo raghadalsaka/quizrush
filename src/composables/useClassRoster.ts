@@ -52,7 +52,7 @@ function friendlyMessage(error: unknown): string {
 // Lives as long as the quiz page, so New Game comes back to the same connection and class.
 export function useClassRoster(deps: ClassRosterDeps = googleDeps): ClassRoster {
   const isAvailable = deps.isConfigured()
-  const source = ref<RosterSource>(isAvailable ? 'google' : 'typed')
+  const source = ref<RosterSource>('typed')
   const status = ref<ClassRosterStatus>('disconnected')
   const message = ref('')
   const classes = ref<ClassChoice[]>([])

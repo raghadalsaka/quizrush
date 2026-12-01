@@ -76,15 +76,15 @@ describe('Google class roster on the setup screen', () => {
     expect(rosterColumn(wrapper).find('#class-choice').exists()).toBe(false)
   })
 
-  it('opens on Google Source, listed before Type Names', () => {
+  it('opens on Type Names, listed before Google Source', () => {
     const wrapper = mount(SetupScreen, {
       props: { contest: makeContest(10, false), initial: null, initialByMode: {}, classRoster: useClassRoster(fakeDeps()) },
     })
     const sourceButtons = wrapper.get('[aria-label="Where the names come from"]').findAll('button')
-    expect(sourceButtons.map((button) => button.text())).toEqual(['Google Source', 'Type Names'])
+    expect(sourceButtons.map((button) => button.text())).toEqual(['Type Names', 'Google Source'])
     expect(sourceButtons.map((button) => button.attributes('aria-pressed'))).toEqual(['true', 'false'])
-    expect(wrapper.find('textarea#player-names').exists()).toBe(false)
-    expect(wrapper.findAll('button').some((button) => button.text() === 'Connect Google')).toBe(true)
+    expect(wrapper.find('textarea#player-names').exists()).toBe(true)
+    expect(wrapper.findAll('button').some((button) => button.text() === 'Connect Google')).toBe(false)
   })
 
   it('offers only typed names when the site was built without Google', () => {
